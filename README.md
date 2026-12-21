@@ -1,6 +1,6 @@
 # easy-confetti
 
-Launch canvas confetti from a DOM element, with control over particle size, motion, and front/back colors.
+Launch canvas-based confetti from a DOM element, with customizable particle size, motion, and colors for both sides of each particle.
 
 [![npm](https://img.shields.io/npm/v/easy-confetti.svg?colorB=brightgreen)](https://www.npmjs.com/package/easy-confetti)
 [![NPM Downloads](https://img.shields.io/npm/dm/easy-confetti.svg?style=flat)](https://www.npmjs.com/package/easy-confetti)
@@ -15,7 +15,7 @@ npm install easy-confetti
 
 ## Quick start
 
-In a browser app with a bundler, add a button as the confetti origin:
+In a browser app with a bundler, add a button. Confetti will launch from this element:
 
 ```html
 <button id="sprinkler" type="button">Celebrate</button>
@@ -33,7 +33,7 @@ The library appends a canvas with `id="easy-confetti"` to `document.body`. Add t
 }
 ```
 
-Run this TypeScript module after the button exists:
+Once the button is in the DOM, run this TypeScript module:
 
 ```ts
 import EasyConfetti from 'easy-confetti';
@@ -68,7 +68,7 @@ Each click emits a burst from the center of the button. Creating an instance sta
 | `flipFrequency` | `number` | `0.017` | Controls how often particles flip between their front and back colors. |
 | `colors` | `Array<{ front: string; back: string }>` | See below | Color pairs for the two sides of a particle. |
 
-`particleSizeRange` has the shape `{ width: [number, number]; height: [number, number] }`. The default ranges and palette are:
+`particleSizeRange` has the shape `{ width: [number, number]; height: [number, number] }`. Here are the default size ranges and colors:
 
 ```ts
 const defaults = {
@@ -91,7 +91,7 @@ const defaults = {
 
 ## Change colors
 
-As an alternative to the instance in Quick start, pass a palette when creating it. This example uses the same button and canvas CSS:
+To use a custom palette, replace the instance and click handler from Quick start with the following code, keeping the same button and canvas CSS:
 
 ```ts
 const confetti = new EasyConfetti({
@@ -107,7 +107,7 @@ button.addEventListener('click', () => confetti.sprinkle());
 
 ## Repeat a burst
 
-Continuing with `confetti` from Quick start, emit three bursts 250 milliseconds apart:
+With `confetti` from Quick start, emit three bursts 250 milliseconds apart:
 
 ```ts
 const sprinkleMultiple = (times: number, interval: number) => {
@@ -128,14 +128,14 @@ const sprinkleMultiple = (times: number, interval: number) => {
 const intervalId = sprinkleMultiple(3, 250);
 ```
 
-If you remove the page before the sequence finishes, call `clearInterval(intervalId)` before `confetti.destroy()`.
+If you remove this part of the page before the sequence finishes, call `clearInterval(intervalId)` before `confetti.destroy()`.
 
 ## Browser support
 
 - The `#sprinkler` element and `document.body` must exist before you create the instance.
-- The browser needs Canvas 2D, `requestAnimationFrame`, and `ResizeObserver`.
-- Canvas layout comes from your CSS; the library sets its drawing-buffer size from the rendered size.
+- The browser must support Canvas 2D, `requestAnimationFrame`, and `ResizeObserver`.
+- Your CSS controls the canvas layout; the library sets the drawing buffer size based on the rendered size.
 
 ## License
 
-MIT
+[MIT](./LICENSE)

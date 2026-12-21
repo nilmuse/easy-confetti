@@ -1,8 +1,8 @@
 {
   "name": "easy-confetti",
-  "version": "2.0.3",
-  "description": "EasyConfetti is designed to create confetti animations and provides flexible, customisable confetti animations that can be easily integrated into a web page to create visual effects.",
-  "author": "Maxim <m@nilmuse.com>",
+  "version": "2.0.4",
+  "description": "Customizable canvas confetti animations with particle bursts originating from DOM elements.",
+  "author": "Max Gordeev <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -66,11 +66,14 @@
     "typescript": "6.0.3"
   },
   "keywords": [
-    "javascript",
     "confetti",
-    "animation",
     "canvas",
-    "particle",
-    "effects"
+    "animation",
+    "canvas-animation",
+    "particles",
+    "particle-effects",
+    "burst",
+    "confetti-burst",
+    "celebration"
   ]
 }
