@@ -1,8 +1,8 @@
 {
   "name": "easy-confetti",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Customizable canvas confetti animations with particle bursts originating from DOM elements.",
-  "author": "Max Gordeev <m@nilmuse.com>",
+  "author": "Max Efremov <m@nilmuse.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
